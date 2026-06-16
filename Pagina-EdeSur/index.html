@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreo Eléctrico - Monte Castro</title>
+    <link rel="stylesheet" href="EdeSur.css">
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <h1>Monte Castro <span>Conectado</span></h1>
+            <p class="subtitle">Portal Vecinal de Información Eléctrica y Alertas de Edesur</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <button class="nav-btn active" data-tab="cortes">Cortes Programados</button>
+            <button class="nav-btn" data-tab="noticias">Noticias e Infraestructura</button>
+            <button class="nav-btn" data-tab="foro">Foro Vecinal</button>
+            <button class="nav-btn" data-tab="faq">Preguntas Frecuentes</button>
+        </div>
+    </nav>
+
+    <main class="container content-area">
+        <!-- SECCIÓN: CORTES PROGRAMADOS -->
+        <section id="cortes" class="tab-content active">
+            <h2>Cronograma de Trabajos y Mantenimiento Preventivo</h2>
+            <p class="section-desc">Información obtenida de los reportes programados por Edesur y el ENRE para la Comuna 10.</p>
+            <div class="alerts-container">
+                <div class="alert-card status-warning">
+                    <div class="alert-header">
+                        <span class="badge badge-work">Mantenimiento</span>
+                        <span class="alert-date">Miércoles 24 de Junio, 2026</span>
+                    </div>
+                    <h3>Zona: Av. Álvarez Jonte y Sanabria</h3>
+                    <p><strong>Horario:</strong> 08:30 hs a 14:00 hs</p>
+                    <p><strong>Motivo técnico:</strong> Renovación de cableado de media tensión y calibración de transformadores de baja tensión.</p>
+                    <p class="status-text">Estado: Confirmado por la distribuidora.</p>
+                </div>
+
+                <div class="alert-card status-info">
+                    <div class="alert-header">
+                        <span class="badge badge-tele">Modernización</span>
+                        <span class="alert-date">Viernes 26 de Junio, 2026</span>
+                    </div>
+                    <h3>Zona: Cuadrante Segurola, Baigorria, Marcos Sastre, Pasaje Miramar</h3>
+                    <p><strong>Horario:</strong> 09:00 hs a 12:00 hs</p>
+                    <p><strong>Motivo técnico:</strong> Instalación de nodos de telemando para agilizar la reconexión automática.</p>
+                    <p class="status-text">Estado: Sujeto a condiciones climáticas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: NOTICIAS -->
+        <section id="noticias" class="tab-content">
+            <h2>Novedades sobre el Suministro e Infraestructura</h2>
+            <article class="news-item">
+                <h3>Saturación de Red por Nuevas Obras: El desafío de la densificación</h3>
+                <span class="news-date">Publicado el 12 de Junio, 2026</span>
+                <p>La proliferación de desarrollos inmobiliarios multifamiliares en las zonas aledañas a la Av. Lope de Vega está exigiendo al límite la capacidad instalada de los cables subterráneos. Especialistas advierten que sin una repotenciación inmediata de las subestaciones de la Comuna, los microcortes por sobrecarga térmica continuarán durante los picos de consumo estival.</p>
+            </article>
+
+            <article class="news-item">
+                <h3>¿Qué es el Sistema de Telemandos y cómo impactará en el barrio?</h3>
+                <span class="news-date">Publicado el 05 de Junio, 2026</span>
+                <p>Edesur anunció la progresiva incorporación de interruptores telecomandados en la red de distribución de Monte Castro. Estos dispositivos permiten aislar fallas de fase de manera remota desde la central de control, reduciendo los tiempos de restauración del servicio de horas a escasos minutos en áreas selectas.</p>
+            </article>
+        </section>
+
+        <!-- SECCIÓN: FORO VECINAL -->
+        <section id="foro" class="tab-content">
+            <h2>Espacio de Expresión Ciudadana</h2>
+            <p class="section-desc">Compartí tu estado del servicio, inconformidades o propuestas constructivas para mejorar el barrio.</p>
+            
+            <form id="forum-form" class="form-box">
+                <h3>Publicar un Comentario</h3>
+                <div class="form-group">
+                    <label for="forum-name">Nombre / Apodo:</label>
+                    <input type="text" id="forum-name" required placeholder="Ej: Valentino_MC">
+                </div>
+                <div class="form-group">
+                    <label for="forum-type">Tipo de publicación:</label>
+                    <select id="forum-type">
+                        <option value="Inconformidad">Inconformidad / Reclamo</option>
+                        <option value="Propuesta">Propuesta / Sugerencia</option>
+                        <option value="Conformidad">Conformidad / Estado Normal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="forum-message">Tu mensaje:</label>
+                    <textarea id="forum-message" rows="4" required placeholder="Escribí acá tu descargo o idea..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Publicar Mensaje</button>
+            </form>
+
+            <div id="forum-posts" class="posts-container">
+                <!-- Comentarios preestablecidos -->
+                <div class="post-card tag-inconformidad">
+                    <div class="post-meta">
+                        <span class="username">Vecino_Jonte</span>
+                        <span class="badge-type">Inconformidad</span>
+                    </div>
+                    <p class="post-text">Ayer a la noche sufrimos tres bajas de tensión seguidas cerca de Plaza Banff. Tuve que apagar la computadora de escritorio por miedo a que se queme la fuente. ¡Exigimos mantenimiento!</p>
+                </div>
+
+                <div class="post-card tag-propuesta">
+                    <div class="post-meta">
+                        <span class="username">Estudiante_T35</span>
+                        <span class="badge-type">Propuesta</span>
+                    </div>
+                    <p class="post-text">Deberíamos coordinar un reclamo colectivo al ENRE a través de la Junta Comunal para pedir que se obligue a las constructoras a costear nuevos transformadores antes de inaugurar los edificios.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PREGUNTAS FRECUENTES -->
+        <section id="faq" class="tab-content">
+            <h2>Preguntas Frecuentes (FAQ)</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-question">¿Dónde puedo ver si mi manzana tiene un corte general reportado en el ENRE?</button>
+                    <div class="faq-answer">
+                        <p>El Ente Nacional Regulador de la Electricidad dispone de un mapa interactivo y tablas de contingencia en tiempo real en su sitio web oficial. Podés buscar los datos técnicos filtrando específicamente por distribuidora (Edesur) y partido/localidad (Capital Federal -> Comuna 10).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Qué debo hacer si un golpe de tensión quema un electrodoméstico?</button>
+                    <div class="faq-answer">
+                        <p>Primero debés asentar el reclamo formal ante Edesur solicitando el número de caso. Si la empresa no responde favorablemente en un plazo de 10 días hábiles, podés iniciar el trámite de reclamo por daños en el ENRE conservando facturas de reparación, fotos del equipo y presupuestos técnicos técnicos firmados.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Por qué hay luz en una vereda y en la de enfrente no?</button>
+                    <div class="faq-answer">
+                        <p>Esto se debe a la distribución de fases eléctricas. Las redes de baja tensión se dividen en tres líneas principales (fases). Si una de esas fases sufre una avería o fusible quemado en la cámara del transformador, solo afectará a los hogares colgados a esa línea específica, dejando las demás activas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECCIÓN: NEWSLETTER / SUSCRIPCIÓN -->
+    <footer class="footer-subscription">
+        <div class="container footer-content">
+            <div class="sub-info">
+                <h3>Alertas por Correo Electrónico</h3>
+                <p>Registrá tu dirección de email para recibir avisos anticipados sobre cortes programados y contingencias críticas en Monte Castro.</p>
+            </div>
+            <form id="subscribe-form" class="sub-form">
+                <input type="email" id="sub-email" placeholder="ingresa_tu_correo@gmail.com" required>
+                <button type="submit" class="btn-sub">Suscribirse</button>
+            </form>
+        </div>
+    </footer>
+    <script src="EdeSur.js"></script>
+</body>
+</html>
