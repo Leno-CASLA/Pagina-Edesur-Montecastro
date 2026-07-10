@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monitoreo Eléctrico - Monte Castro</title>
-    <link rel="stylesheet" href="EdeSur.css">
+    <link class="css-deck" rel="stylesheet" href="EdeSur.css">
 </head>
 <body>
     <header>
         <div class="container header-flex">
-            <h1>Monte Castro <span>Conectado</span></h1>
-            <p class="subtitle">Portal Vecinal de Información Eléctrica y Alertas de Edesur</p>
+            <div class="header-info">
+                <h1>Monte Castro <span>Conectado</span></h1>
+                <p class="subtitle">Portal Vecinal de Información Eléctrica y Alertas de Edesur</p>
+            </div>
+            <div id="auth-header-block" class="auth-header-block"></div>
         </div>
     </header>
 
@@ -24,7 +27,6 @@
     </nav>
 
     <main class="container content-area">
-        <!-- SECCIÓN: CORTES PROGRAMADOS -->
         <section id="cortes" class="tab-content active">
             <h2>Cronograma de Trabajos y Mantenimiento Preventivo</h2>
             <p class="section-desc">Información obtenida de los reportes programados por Edesur y el ENRE para la Comuna 10.</p>
@@ -53,7 +55,6 @@
             </div>
         </section>
 
-        <!-- SECCIÓN: NOTICIAS -->
         <section id="noticias" class="tab-content">
             <h2>Novedades sobre el Suministro e Infraestructura</h2>
             <article class="news-item">
@@ -69,16 +70,63 @@
             </article>
         </section>
 
-        <!-- SECCIÓN: FORO VECINAL -->
         <section id="foro" class="tab-content">
             <h2>Espacio de Expresión Ciudadana</h2>
             <p class="section-desc">Compartí tu estado del servicio, inconformidades o propuestas constructivas para mejorar el barrio.</p>
             
-            <form id="forum-form" class="form-box">
+            <div id="forum-auth-wrapper" class="forum-auth-prompt">
+                <div class="auth-tabs">
+                    <button type="button" id="tab-login" class="auth-tab-btn active">Iniciar Sesión</button>
+                    <button type="button" id="tab-register" class="auth-tab-btn">Registrarse</button>
+                </div>
+
+                <form id="local-login-form" class="auth-subform">
+                    <h3>Ingresar al Foro</h3>
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico:</label>
+                        <input type="email" id="login-email" required placeholder="tu_mail@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-submit btn-block">Ingresar</button>
+                </form>
+
+                <form id="local-register-form" class="auth-subform hidden">
+                    <h3>Crear Cuenta Vecinal</h3>
+                    <div class="form-group">
+                        <label for="reg-name">Nombre completo / Apodo:</label>
+                        <input type="text" id="reg-name" required placeholder="Ej: Valentino Latzina">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Correo Electrónico:</label>
+                        <input type="email" id="reg-email" required placeholder="tu_mail@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Contraseña:</label>
+                        <input type="password" id="reg-password" required placeholder="Mínimo 4 caracteres">
+                    </div>
+                    <div class="form-group">
+                        <label>Foto de perfil (Opcional):</label>
+                        <div class="custom-file-upload">
+                            <label for="reg-avatar" class="file-upload-label">
+                                <span>📷</span> Seleccionar Imagen
+                            </label>
+                            <input type="file" id="reg-avatar" accept="image/*" class="file-input-hidden">
+                            <span id="reg-avatar-name" class="file-name-preview">Ningún archivo seleccionado</span>
+                        </div>
+                        <span class="file-input-help">Si no subís ninguna, se usará la imagen predeterminada por defecto.</span>
+                    </div>
+                    <button type="submit" class="btn-submit btn-block">Registrar Cuenta</button>
+                </form>
+            </div>
+
+            <form id="forum-form" class="form-box hidden">
                 <h3>Publicar un Comentario</h3>
-                <div class="form-group">
-                    <label for="forum-name">Nombre / Apodo:</label>
-                    <input type="text" id="forum-name" required placeholder="Ej: Valentino_MC">
+                <div class="user-posting-as">
+                    <img id="posting-user-avatar" src="" alt="Avatar" class="avatar-sm">
+                    <p>Publicando como: <span id="posting-user-name" class="username-highlight"></span></p>
                 </div>
                 <div class="form-group">
                     <label for="forum-type">Tipo de publicación:</label>
@@ -90,32 +138,14 @@
                 </div>
                 <div class="form-group">
                     <label for="forum-message">Tu mensaje:</label>
-                    <textarea id="forum-message" rows="4" required placeholder="Escribí acá tu descargo o idea..."></textarea>
+                    <textarea id="forum-message" rows="4" required placeholder="Escribí acá tu descargo o idea para el barrio..."></textarea>
                 </div>
                 <button type="submit" class="btn-submit">Publicar Mensaje</button>
             </form>
 
-            <div id="forum-posts" class="posts-container">
-                <!-- Comentarios preestablecidos -->
-                <div class="post-card tag-inconformidad">
-                    <div class="post-meta">
-                        <span class="username">Vecino_Jonte</span>
-                        <span class="badge-type">Inconformidad</span>
-                    </div>
-                    <p class="post-text">Ayer a la noche sufrimos tres bajas de tensión seguidas cerca de Plaza Banff. Tuve que apagar la computadora de escritorio por miedo a que se queme la fuente. ¡Exigimos mantenimiento!</p>
-                </div>
-
-                <div class="post-card tag-propuesta">
-                    <div class="post-meta">
-                        <span class="username">Estudiante_T35</span>
-                        <span class="badge-type">Propuesta</span>
-                    </div>
-                    <p class="post-text">Deberíamos coordinar un reclamo colectivo al ENRE a través de la Junta Comunal para pedir que se obligue a las constructoras a costear nuevos transformadores antes de inaugurar los edificios.</p>
-                </div>
-            </div>
+            <div id="forum-posts" class="posts-container"></div>
         </section>
 
-        <!-- SECCIÓN: PREGUNTAS FRECUENTES -->
         <section id="faq" class="tab-content">
             <h2>Preguntas Frecuentes (FAQ)</h2>
             <div class="faq-accordion">
@@ -129,21 +159,20 @@
                 <div class="faq-item">
                     <button class="faq-question">¿Qué debo hacer si un golpe de tensión quema un electrodoméstico?</button>
                     <div class="faq-answer">
-                        <p>Primero debés asentar el reclamo formal ante Edesur solicitando el número de caso. Si la empresa no responde favorablemente en un plazo de 10 días hábiles, podés iniciar el trámite de reclamo por daños en el ENRE conservando facturas de reparación, fotos del equipo y presupuestos técnicos técnicos firmados.</p>
+                        <p>Primero debés asentar el reclamo formal ante Edesur solicitando el número de caso. Si la empresa no responde favorablemente en un plazo de 10 días hábiles, podés iniciar el trámite de reclamo por daños en el ENRE conservando facturas de reparación, fotos del equipo y presupuestos técnicos firmados.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">¿Por qué hay luz en una vereda y en la de enfrente no?</button>
                     <div class="faq-answer">
-                        <p>Esto se debe a la distribución de fases eléctricas. Las redes de baja tensión se dividen en tres líneas principales (fases). Si una de esas fases sufre una avería o fusible quemado en la cámara del transformador, solo afectará a los hogares colgados a esa línea específica, dejando las demás activas.</p>
+                        <p>Esto se debe a la distribución de fases eléctricas. Las redes de baja tensión se dividen en tres líneas principales (fases). Si una de esa fases sufre una avería o fusible quemado en la cámara del transformador, solo afectará a los hogares colgados a esa línea específica, dejando las demás activas.</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- SECCIÓN: NEWSLETTER / SUSCRIPCIÓN -->
     <footer class="footer-subscription">
         <div class="container footer-content">
             <div class="sub-info">
@@ -156,6 +185,34 @@
             </form>
         </div>
     </footer>
+
+    <!-- Modal de Edición de Perfil -->
+    <div id="edit-profile-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Editar Perfil</h3>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label>Nuevo Nombre:</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Nueva Foto (opcional):</label>
+                    <div class="custom-file-upload">
+                        <label for="edit-avatar" class="file-upload-label">
+                            <span>📷</span> Actualizar Foto
+                        </label>
+                        <input type="file" id="edit-avatar" accept="image/*" class="file-input-hidden">
+                        <span id="edit-avatar-name" class="file-name-preview">Ningún archivo seleccionado</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-edit" class="btn-reply-cancel">Cancelar</button>
+                    <button type="submit" class="btn-submit">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="EdeSur.js"></script>
 </body>
 </html>
